@@ -1,0 +1,25 @@
+import difflib
+
+names_dataset = [
+    "Geetha", "Gita", "Gitu", "Geeta", "Githa", "Keerthi", "Kiran", "Karthik",
+    "Ravi", "Raviteja", "Ravindra", "Ravikiran", "Rajesh", "Raju", "Rakesh",
+    "Sita", "Seetha", "Sitha", "SitaRam", "Srinivas", "Srinu", "Srikant",
+    "Lakshmi", "Laxmi", "Laksmi", "Laxman", "Lakshman", "Lalitha", "Leela",
+    "Meera", "Mira", "Megha", "Meghana", "Mithun", "Mithila"
+]
+
+
+def find_best_matches(query, dataset, limit=5):
+    matches = difflib.get_close_matches(query, dataset, n=limit, cutoff=0.0)
+    scores = [(name, difflib.SequenceMatcher(None, query, name).ratio()*100) for name in matches]
+    return sorted(scores, key=lambda x: x[1], reverse=True)
+
+user_input = input("Enter a name: ")
+results = find_best_matches(user_input, names_dataset, limit=5)
+
+print("\n🔹 Best Match:")
+print(f"{results[0][0]} (Score: {results[0][1]:.2f}%)")
+
+print("\n🔹 Other Matches:")
+for name, score in results[1:]:
+    print(f"{name} (Score: {score:.2f}%)")
